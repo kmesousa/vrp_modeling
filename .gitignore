@@ -1,8 +1,10 @@
-Instances/
-results/
-plots/
-README.md
-.venv
-.pytest_cache
-__pycache__
-cvrplib/
+# python
+.pytest_cache/
+__pycache__/
+.venv/
+
+# editors / OS
+.vscode/
+
+#  unfinished / not implemented
+vrp/reporting/plot.py
