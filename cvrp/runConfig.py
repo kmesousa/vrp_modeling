@@ -3,14 +3,15 @@
 from dataclasses import dataclass, field, fields, replace, MISSING
 from typing import Literal
 
-first_solution_opts = Literal["AUTOMATIC", "CHRISTOFIDES", "SAVINGS", "SWEEP"]
-metaheuristic_opts = Literal["AUTOMATIC", "GREEDY_DESCENT", "GUIDED_LOCAL_SEARCH", "SIMULATED_ANNEALING", "TABU_SEARCH", "GENERIC_TABU_SEARCH"]
+first_solution_opts = Literal["CHRISTOFIDES", "SAVINGS", "SWEEP"]
+metaheuristic_opts = Literal["GREEDY_DESCENT", "GUIDED_LOCAL_SEARCH", "SIMULATED_ANNEALING", "TABU_SEARCH", "GENERIC_TABU_SEARCH"]
 
 @dataclass(frozen=True)
 class ModelOptions:
-    """Opções que mudam como o modelo é construído. [Os padrões moram só aqui. ] como assim? """
+    """Opções que mudam como o modelo é construído."""
     objective: Literal["min-sum", "max-min"] = "min-sum"
     capacitated: bool = True
+    subtour_method: Literal["mtz", "dfj"] = "mtz"
     subtour: bool = True
     exact_k: bool = False
 
@@ -21,15 +22,10 @@ class HeuristicOptions:
     first_solution: first_solution_opts = "SAVINGS"
     metaheuristic: metaheuristic_opts = "GUIDED_LOCAL_SEARCH"
 
-# @dataclass(frozen=True)        # também precisaria q a instancia seja adequada, então não sei se guardaria aqui, a menos q use instancias mais completas, com todas as informações, mesmo que alguns dados fossem ser ignorados
-# class ModelType:
-#     hetero_capacity: bool = False
-#     multi_depot: bool = False
-
 @dataclass(frozen=True)
 class RunConfig:
     '''Configurações de como o modelo será solucionado'''
-    model: Literal["dfj_3i", "mtz_3i", "routing"] = "mtz_3i"
+    model: Literal["dfj_3i", "mtz_3i", "tw", "routing"] = "mtz_3i"
     solver: Literal["pulp-cbc","pulp-gurobi", "gurobipy", "ortools-routing"] = "pulp-cbc"
     time_limit: int | None = 60
     '''em segundos, None = sem limite'''

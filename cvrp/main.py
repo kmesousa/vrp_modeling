@@ -1,4 +1,5 @@
-from instance import make, from_vrplib, read_vrplib, parse_known_best
+from instance import make
+from getInstance import from_vrplib
 from plot import plot_solution
 from runConfig import RunConfig, first_solution_opts, metaheuristic_opts
 from experiment import run_experiment, export_readable

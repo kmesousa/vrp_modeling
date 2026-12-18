@@ -19,7 +19,7 @@ class Solution:
     bound: float | None = None
 
 
-def arcs_to_routes(arcs): #             OBS. ASSUME QUE O DEPÓSITO É O VÉRTICE 0
+def arcs_to_routes(arcs) -> list[list[int]]: #             OBS. ASSUME QUE O DEPÓSITO É O VÉRTICE [0] E É ÚNICO
     '''converts (x, y) arcs to n1, n2 ... routes '''
     succ, starts = {}, []
     for i, j in arcs:
@@ -35,6 +35,20 @@ def arcs_to_routes(arcs): #             OBS. ASSUME QUE O DEPÓSITO É O VÉRTIC
         routes.append(r)
     return routes
 
+
+def check_tw(routes: list[list[int]], inst: Instance, tol: float = 1e-6) -> bool:
+    '''Simula a chegada com espera: sai do depósito em ready[0] e chega em v em max(a_v, s + t).'''
+    tw = inst.tw
+    if tw:
+        for r in routes:
+            s, prev = tw.ready[0], 0
+            for v in [*r, 0]:
+                s = max(tw.ready[v], s + tw.t(prev, v))
+                if s > tw.due[v] + tol:
+                    return False
+                prev = v
+        return True
+    return False #nao possui tw
 
 def validate(inst: Instance, sol: Solution, capacitated=True) -> list[str | None]:
     """Devolve lista de erros; lista vazia = solução válida."""
@@ -58,7 +72,10 @@ def validate(inst: Instance, sol: Solution, capacitated=True) -> list[str | None
     if sol.arcs - cobertos:
         erros.append("há arcos fora das rotas (subciclos)")
 
-    if sol.obj is not None and sol.cost is not None and abs(sol.obj - sol.cost) > 1e-6:
+    if sol.obj and sol.cost is not None and abs(sol.obj - sol.cost) > 1e-6:
         erros.append("objetivo do solver difere do custo recalculado")
+
+    if inst.tw and not check_tw(sol.routes, inst):
+        erros.append("tw inválido")
 
     return erros

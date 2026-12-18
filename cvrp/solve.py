@@ -24,6 +24,9 @@ def solve(inst: Instance, config: RunConfig, msg: bool = False) -> Solution:
     if config.solver == "ortools-routing":
         return solve_routing(inst, config)
 
+    if inst.tw:
+        pass
+
     build = get_builder(config.model, config.solver)
 
     t0 = time.perf_counter()

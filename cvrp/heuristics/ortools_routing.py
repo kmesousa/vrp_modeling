@@ -21,6 +21,15 @@ STATUS_DICT = {
 # -----------------------------------------------------------------------
 
 
+def add_tw (routing, manager, inst):
+    pass
+
+def add_xx():
+    pass
+
+# -----------------------------------------------------------------------
+
+
 def solve_routing(inst: Instance, config: RunConfig) -> "Solution":
     if config.heuristic is None:
         raise ValueError("solve_routing requer config.heuristic")
@@ -47,6 +56,8 @@ def solve_routing(inst: Instance, config: RunConfig) -> "Solution":
     # if config.heuristic == "SWEEP":
     #     routing.SetSweepArranger(pywrapcp.SweepArranger([list(c) for c in inst.coords]))
 
+    # --------- configurando o modelo
+
     def dist_cb(i, j):
         return scaled[manager.IndexToNode(i)][manager.IndexToNode(j)]
 
@@ -65,6 +76,11 @@ def solve_routing(inst: Instance, config: RunConfig) -> "Solution":
         for v in range(K):
             s.Add(routing.NextVar(routing.Start(v)) != routing.End(v))
 
+    if inst.tw is not None:
+        add_tw(routing, manager, inst)
+
+    #------- aplicando heurísicas
+
     h = config.heuristic
     p = pywrapcp.DefaultRoutingSearchParameters()
     p.first_solution_strategy = getattr(
@@ -80,10 +96,11 @@ def solve_routing(inst: Instance, config: RunConfig) -> "Solution":
     sol = routing.SolveWithParameters(p)
     solve_time = time.perf_counter() - t1
 
+    # ------------ registrando solução
+
     arcs: set = set()
     routes: list = []
     cost = None
-
 
     if sol is None:
         status = {3: "no_solution", 4: "timeout", 5: "invalid", 6: "infeasible"}.get(

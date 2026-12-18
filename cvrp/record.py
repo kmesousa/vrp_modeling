@@ -15,6 +15,9 @@ def to_record (inst:Instance, config: RunConfig, sol:Solution, errors:list[str |
         "seed": inst.seed,
         "slack": inst.slack,
 
+        #--- variações ----
+        "variações": inst.features,
+
         # --- config: campos fixos ---
         "model": config.model,
         "solver": config.solver,
