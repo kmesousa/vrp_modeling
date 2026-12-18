@@ -1,7 +1,11 @@
-ortools
-pulp-cbc  4.2.0
-gurobipy 13.3
+﻿# solvers
+gurobipy==14.0.0
+ortools==9.15.6755
+PuLP==4.3.1
 
-pandas
-matplotlib
+# reporting
+pandas==3.1.2
+matplotlib==3.11.2
 
+# tests
+pytest==9.2.0
